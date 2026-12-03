@@ -66,7 +66,7 @@ export default function Hero() {
           className="absolute inset-0 w-full h-full object-cover -z-50 backface-hidden" />
         <div className="absolute w-full h-screen z-20 flex flex-col md:justify-between justify-center">
           <motion.div 
-            className="w-full z-20 md:mx-10 mx-0 mt-10 flex flex-col justify-center md:justify-start items-center md:items-start"
+            className="w-full z-20 md:mx-10 mx-0 mt-20 flex flex-col justify-center md:justify-start items-center md:items-start"
             initial={{ opacity: 0, x: -200 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 1.5, ease: 'easeOut' }}
@@ -75,8 +75,8 @@ export default function Hero() {
             <h1 className="text-[50px] sm:text-[80px] md:text-[100px] xl:text-[150px] text-white font-newamsterdam tracking-wider text-shadow-lg">
               Joonas Lindroos
             </h1>
-            <h2 className="xl:text-[60px] sm:text-[30px] md:text-[40px] text-[20px] font-bold text-black font-newamsterdam tracking-wider text-shadow-lg">
-              Developer, student, builder
+            <h2 className="xl:text-[46px] md:text-[34px] sm:text-[26px] text-[18px] px-4 md:px-0 text-center md:text-left font-bold text-black font-newamsterdam tracking-wider text-shadow-lg">
+              Software engineer · Machine learning · Aalto University
             </h2>
           </motion.div>
           <motion.div 

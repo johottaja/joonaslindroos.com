@@ -3,6 +3,7 @@ import path from 'node:path'
 import { notFound } from 'next/navigation'
 import { articles, getArticle } from '../../../content/writing/articles'
 import { formatDate } from '../format'
+import { personJsonLd, jsonLd, SITE_URL } from '../../site'
 import TableOfContents from '../components/TableOfContents'
 import HeroParallax from '../components/HeroParallax'
 
@@ -19,20 +20,27 @@ export async function generateMetadata({ params }) {
   const { slug } = await params
   const article = getArticle(slug)
   if (!article) return {}
+  const description = article.subtitle ?? article.description
+  const image = article.ogImage ?? article.cover
+  const images = image ? [{ url: image, alt: article.title }] : undefined
   return {
-    title: `${article.title} | Joonas Lindroos`,
-    description: article.subtitle ?? article.description,
-    authors: [{ name: 'Joonas Lindroos' }],
+    title: article.title,
+    description,
+    authors: [{ name: 'Joonas Lindroos', url: SITE_URL }],
     keywords: article.tags,
+    alternates: { canonical: `/articles/${slug}/` },
     openGraph: {
       type: 'article',
       title: article.title,
-      description: article.subtitle ?? article.description,
+      description,
       publishedTime: article.date,
-      url: `https://joonaslindroos.com/writing/${slug}/`,
-      images: article.cover ? [article.cover] : undefined,
+      modifiedTime: article.updated ?? article.date,
+      authors: [SITE_URL],
+      tags: article.tags,
+      url: `/articles/${slug}/`,
+      images,
     },
-    twitter: { card: 'summary_large_image', title: article.title },
+    twitter: { card: 'summary_large_image', title: article.title, description, images },
   }
 }
 
@@ -54,8 +62,24 @@ export default async function ArticlePage({ params }) {
   const { default: Content } = await import(`../../../content/writing/${slug}.mdx`)
   const minutes = await readingTime(slug)
 
+  const structuredData = {
+    '@context': 'https://schema.org',
+    '@type': 'TechArticle',
+    headline: article.title,
+    description: article.subtitle ?? article.description,
+    datePublished: article.date,
+    dateModified: article.updated ?? article.date,
+    url: `${SITE_URL}/articles/${slug}/`,
+    mainEntityOfPage: `${SITE_URL}/articles/${slug}/`,
+    image: (article.ogImage ?? article.cover) ? `${SITE_URL}${article.ogImage ?? article.cover}` : undefined,
+    keywords: article.tags?.join(', '),
+    timeRequired: `PT${minutes}M`,
+    author: { '@type': 'Person', name: personJsonLd.name, url: SITE_URL, sameAs: personJsonLd.sameAs },
+  }
+
   return (
     <article className="article">
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(structuredData)} />
       <header className="article-header">
         <HeroParallax src={article.hero ?? DEFAULT_HERO} />
         <div className="article-header-inner">

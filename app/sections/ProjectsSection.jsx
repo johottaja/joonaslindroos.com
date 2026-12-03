@@ -5,102 +5,10 @@ import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Link from 'next/link'
 import Image from 'next/image'
+import ProjectDate from '@/components/ProjectDate.jsx'
+import { featuredProjects as projects } from '../../content/projects'
 
 gsap.registerPlugin(ScrollTrigger)
-
-const projects = [
-    {
-        id: 7,
-        title: 'Stereo Trajectory Reconstruction',
-        image: '/images/stereotracker.webp',
-        href: '/writing/stereo-trajectory-reconstruction/',
-        external: false,
-        description: 'Framerate invariant stereo ball tracking and 3D ballistic flight path reconstruction. Read the technical breakdown.',
-        date: '2026-07-29',
-        cornerText: 'Click to read'
-    },
-    {
-        id: 1,
-        title: 'Python Neural Networks',
-        image: '/images/neuralnetworks.webp',
-        href: 'https://github.com/johottaja/py-neural-networks',
-        external: true,
-        description: 'Developed a neural network from first principles using Python and NumPy, demonstrating a comprehensive understanding of perceptrons and backpropagation.',
-        date: '2024-12-01',
-        cornerText: 'Click for github'
-    },
-    { 
-        id: 2, 
-        title: 'AI Video Generator', 
-        image: '/images/pfp.png', 
-        href: 'https://github.com/johottaja/AI-videos', 
-        external: true,
-        description: 'A video generator that uses AI to generate images and stiches them together, integrating human-in-the-loop for QA',
-        date: '2023-11-01',
-        cornerText: 'Click for github'
-    },
-    { 
-        id: 3, 
-        title: 'Fax or Cap', 
-        image: '/images/Faxorcap.png', 
-        href: 'https://test.joonaslindroos.com', 
-        external: true,
-        description: 'A rudamentary platform for posting and voting on other users statements truthfulness',
-        date: '2022-06-01',
-        cornerText: 'Click for live demo'
-    },
-    { 
-        id: 4, 
-        title: 'Two Player Snake', 
-        image: '/images/PvPSnakeGame.png', 
-        href: '/snake/pvp', 
-        external: false,
-        description: 'Competitive two-player browser snake with real-time PvP gameplay over the internet.',
-        date: '2021-03-15',
-        cornerText: 'Click for live demo'
-    },
-    { 
-        id: 5, 
-        title: 'One Player Snake', 
-        image: '/images/SnakeGame.png', 
-        href: '/snake/comp', 
-        external: false,
-        description: 'A modern take on the classic single-player snake arcade game with a global leaderboard',
-        date: '2020-08-10',
-        cornerText: 'Click for live demo'
-    },
-    { 
-        id: 6, 
-        title: 'Text Animation', 
-        image: '/images/TextAnimation.png', 
-        href: '/textspread', 
-        external: false,
-        description: 'Interactive text animation playground with particle-based visual effects and text rendering',
-        date: '2019-11-20',
-        cornerText: 'Click for live demo'
-    },
-]
-
-function formatRelativeTime(dateString) {
-    if (!dateString) return ''
-    const date = new Date(dateString)
-    const now = new Date()
-    const diffMs = now - date
-
-    const seconds = Math.floor(diffMs / 1000)
-    const minutes = Math.floor(seconds / 60)
-    const hours = Math.floor(minutes / 60)
-    const days = Math.floor(hours / 24)
-    const years = Math.floor(days / 365)
-    const months = Math.floor((days % 365) / 30)
-
-    if (years > 0) return `${years} year${years > 1 ? 's' : ''} ago`
-    if (months > 0) return `${months} month${months > 1 ? 's' : ''} ago`
-    if (days > 0) return `${days} day${days > 1 ? 's' : ''} ago`
-    if (hours > 0) return `${hours} hour${hours > 1 ? 's' : ''} ago`
-    if (minutes > 0) return `${minutes} minute${minutes > 1 ? 's' : ''} ago`
-    return 'Just now'
-}
 
 export default function ProjectsSection() {
     const sectionRef = useRef(null)
@@ -291,8 +199,8 @@ export default function ProjectsSection() {
             })
 
             // Phase 2: Move to bottom right corner and fade out
-            const cardWidth = 384 // md:w-96 = 384px
-            const cardHeight = 256 // md:h-64 = 256px
+            const cardWidth = card.offsetWidth
+            const cardHeight = card.offsetHeight
             // Card center target so right/bottom edges are ~100px from screen edges
             const rightOffset = (viewportWidth - cardWidth / 2) - ((viewportWidth > 640) ? (viewportWidth / 2) : 0)
             const bottomOffset = (viewportHeight - 100 - cardHeight / 2) - (viewportHeight / 2)
@@ -318,7 +226,7 @@ export default function ProjectsSection() {
     }, [])
 
     return (
-        <section ref={sectionRef} className="w-full relative" style={{ height: sectionHeight }}>
+        <section ref={sectionRef} id="work" className="w-full relative" style={{ height: sectionHeight }}>
             <div className="fixed top-0 left-0 w-full h-lvh -z-70">
             <Image 
                 ref={manRef}
@@ -356,7 +264,7 @@ export default function ProjectsSection() {
             {/* Scroll progress bar - outside transformed container so fixed centers in viewport */}
             <div
                 ref={progressWrapperRef}
-                className="fixed top-6 left-1/2 -translate-x-1/2 w-11/12 max-w-4xl h-1.5 bg-white/20 rounded-full overflow-hidden backdrop-blur-sm -z-70"
+                className="fixed top-[68px] left-1/2 -translate-x-1/2 w-11/12 max-w-4xl h-1.5 bg-white/20 rounded-full overflow-hidden backdrop-blur-sm -z-70"
             >
                 <div
                     ref={progressRef}
@@ -381,58 +289,59 @@ export default function ProjectsSection() {
 
                 {/* Cards container with perspective */}
                 <div 
-                    className="relative w-full max-w-4xl h-64 md:h-80 pointer-events-none -z-72"
+                    className="relative w-full max-w-4xl h-[23rem] md:h-[28rem] pointer-events-none -z-72"
                     style={{ transformStyle: 'preserve-3d', willChange: 'transform', WebkitTransform: 'translateZ(0)', WebkitBackfaceVisibility: 'hidden' }}
                 >
                     {projects.map((project, index) => {
-                        const CardWrapper = project.external ? 'a' : Link
-                        const cardProps = project.external 
-                            ? { href: project.href, target: '_blank', rel: 'noopener noreferrer' }
-                            : { href: project.href }
+                        const Tag = project.external ? 'a' : Link
+                        const linkProps = project.external
+                            ? { target: '_blank', rel: 'noopener noreferrer' }
+                            : { prefetch: false }
 
                         return (
-                            <Link
+                            <Tag
                                 key={project.id}
                                 ref={el => cardRefs.current[index] = el}
-                                prefetch={false}
-                                {...cardProps}
-                                className="absolute inset-0 mx-auto w-72 md:w-96 h-48 md:h-64 rounded-xl overflow-hidden shadow-2xl cursor-pointer group pointer-events-auto"
-                                style={{ 
+                                href={project.href}
+                                {...linkProps}
+                                className="absolute inset-x-0 top-0 mx-auto w-[19rem] md:w-[28rem] flex flex-col rounded-2xl overflow-hidden border border-white/10 bg-neutral-950/90 shadow-2xl font-sans tracking-normal text-left group pointer-events-auto"
+                                style={{
                                     transformStyle: 'preserve-3d',
                                     willChange: 'transform',
                                 }}
-                                href={project.href}
-                                onClick={() => {
-                                    if (project.external) {
-                                        window.open(project.href, '_blank')
-                                    }
-                                }}
                             >
-                                <Image 
-                                    src={project.image}
-                                    alt={project.title}
-                                    fill
-                                    sizes="(max-width: 768px) 288px, 384px"
-                                    className="object-cover transition-transform duration-300 group-hover:scale-110"
-                                />
-                                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-                                {project.date && (
-                                    <div className="absolute top-2 left-2 bg-black/70 text-xs md:text-sm text-white px-2 py-1 rounded">
-                                        {formatRelativeTime(project.date)}
+                                <div className="relative h-32 md:h-48 shrink-0 overflow-hidden">
+                                    <Image
+                                        src={project.image}
+                                        alt=""
+                                        fill
+                                        sizes="(max-width: 768px) 304px, 448px"
+                                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                                    />
+                                    <div className="absolute inset-0 bg-gradient-to-t from-neutral-950/90 via-transparent to-transparent" />
+                                </div>
+                                <div className="flex flex-col gap-2 p-4 md:p-5">
+                                    <div className="flex items-center justify-between gap-3 text-xs text-white/60">
+                                        <ProjectDate iso={project.date} />
+                                        <span className="shrink-0 text-white/80 group-hover:text-white transition-colors">
+                                            {project.linkLabel} <span aria-hidden="true" className="inline-block transition-transform group-hover:translate-x-0.5">{project.external ? '↗' : '→'}</span>
+                                        </span>
                                     </div>
-                                )}
-                                <div className="absolute top-2 right-2 text-xs bg-black/70 text-white px-2 py-1 rounded">{project.cornerText}</div>
-                                <div className="absolute bottom-0 left-0 right-0 p-4">
-                                    <h3 className="text-xl md:text-2xl font-bold text-white font-newamsterdam tracking-wide text-shadow-lg">
+                                    <h3 className="font-newamsterdam text-2xl md:text-3xl tracking-wide text-white leading-none">
                                         {project.title}
                                     </h3>
-                                    {project.description && (
-                                        <p className="mt-1 text-sm md:text-base text-gray-200 text-shadow-lg">
-                                            {project.description}
-                                        </p>
-                                    )}
+                                    <p className="text-sm leading-snug text-white/85">{project.what}</p>
+                                    <p className="text-xs md:text-[13px] leading-snug text-white/60">
+                                        <span className="mr-1.5 text-[10px] uppercase tracking-[0.14em] text-white/40">How</span>
+                                        {project.how}
+                                    </p>
+                                    <ul className="mt-1 flex flex-wrap gap-1.5" aria-label="Stack">
+                                        {project.stack.map(tech => (
+                                            <li key={tech} className="rounded-full bg-white/10 px-2 py-0.5 text-[11px] text-white/80">{tech}</li>
+                                        ))}
+                                    </ul>
                                 </div>
-                            </Link>
+                            </Tag>
                         )
                     })}
                 </div>

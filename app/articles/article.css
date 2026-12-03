@@ -17,27 +17,15 @@
 }
 
 /* ---------- nav ---------- */
-
-.writing-nav {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  max-width: var(--w-wide);
-  margin: 0 auto;
-  padding: 20px var(--w-gutter);
-  font-family: 'newamsterdam', sans-serif;
-  letter-spacing: 0.06em;
-}
-.writing-nav-home { font-size: 1.6rem; color: #fff; }
-.writing-nav-link { font-size: 1.2rem; color: var(--w-muted); transition: color 150ms; }
-.writing-nav-link:hover { color: #fff; }
+/* The site-wide glass nav (SiteNav) is fixed; leave room for it above the first content. */
+.writing-root { --w-nav-clearance: 88px; }
 
 /* ---------- article header ---------- */
 
 .article-header {
   max-width: var(--w-content);
   margin: 0 auto;
-  padding: clamp(32px, 8vw, 88px) var(--w-gutter) 0;
+  padding: calc(var(--w-nav-clearance) + clamp(8px, 4vw, 40px)) var(--w-gutter) 0;
 }
 .article-header h1 {
   font-family: 'newamsterdam', sans-serif;
@@ -69,18 +57,6 @@
 .article-eyebrow { display: none; }
 
 @media (min-width: 900px) {
-  /* Nav floats over the hero image. */
-  .writing-root:has(.article-header) .writing-nav {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 2;
-    text-shadow: 0 1px 12px rgb(0 0 0 / 0.45);
-  }
-  .writing-root:has(.article-header) .writing-nav-link { color: rgb(255 255 255 / 0.8); }
-  .writing-root:has(.article-header) .writing-nav-link:hover { color: #fff; }
-
   /* Hero takes ~2/3 of the fold; the article starts in the last third. */
   .article-header {
     position: relative;
@@ -179,7 +155,7 @@
 .article-body h3,
 .article-body h4 {
   color: #fff;
-  scroll-margin-top: 24px;
+  scroll-margin-top: var(--w-nav-clearance);
   text-wrap: balance;
 }
 .article-body h2 {
@@ -333,8 +309,8 @@
   }
   .toc {
     position: sticky;
-    top: 48px;
-    max-height: calc(100vh - 96px);
+    top: var(--w-nav-clearance);
+    max-height: calc(100vh - var(--w-nav-clearance) - 48px);
     overflow-y: auto;
     scrollbar-width: none;
     font-family: var(--font-article-serif), Georgia, serif;
@@ -431,7 +407,7 @@
 .writing-index {
   max-width: var(--w-content);
   margin: 0 auto;
-  padding: clamp(32px, 8vw, 88px) var(--w-gutter) 96px;
+  padding: calc(var(--w-nav-clearance) + clamp(8px, 4vw, 40px)) var(--w-gutter) 96px;
 }
 .writing-index > h1 {
   font-family: 'newamsterdam', sans-serif;

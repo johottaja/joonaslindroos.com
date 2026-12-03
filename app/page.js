@@ -2,6 +2,10 @@ import dynamic from 'next/dynamic'
 import Hero from '@/sections/Hero.jsx'
 import GroundDivider from '@/components/GroundDivider.jsx'
 import LatestArticleLink from '@/components/LatestArticleLink.jsx'
+import SiteNav from '@/components/SiteNav.jsx'
+import EarlierProjectsSection from '@/sections/EarlierProjectsSection.jsx'
+import ArticlesSection from '@/sections/ArticlesSection.jsx'
+import { personJsonLd, jsonLd } from '@/site'
 
 const TechSection = dynamic(() => import('@/sections/TechSection.jsx'))
 const LetterMorphSection = dynamic(() => import('@/sections/LetterMorphSection.jsx'))
@@ -12,6 +16,8 @@ const FooterSection = dynamic(() => import('@/sections/FooterSection.jsx'))
 export default function Home() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(personJsonLd)} />
+      <SiteNav />
       <LatestArticleLink />
       <Hero />
       <GroundDivider /> 
@@ -19,6 +25,9 @@ export default function Home() {
       <LetterMorphSection />
       <GroundDivider />
       <ProjectsSection />
+      <GroundDivider />
+      <EarlierProjectsSection />
+      <ArticlesSection />
       <GroundDivider />
       <AgentSection />
       <GroundDivider />

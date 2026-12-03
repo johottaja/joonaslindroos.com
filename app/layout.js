@@ -1,21 +1,33 @@
 import './globals.css'
+import { SITE_URL, NAME, TAGLINE, DESCRIPTION } from './site'
 
 export const metadata = {
-  title: 'Joonas Lindroos',
-  description: 'Developer, student, enthusiast',
-  keywords: 'website, personal website, snake, snake game, text animation, firework animation, portfolio',
-  authors: [{ name: 'Joonas Lindroos' }],
-  robots: 'index, follow',
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: `${NAME} | Software engineer, machine learning`,
+    template: `%s | ${NAME}`,
+  },
+  description: DESCRIPTION,
+  applicationName: NAME,
+  authors: [{ name: NAME, url: SITE_URL }],
+  creator: NAME,
+  robots: { index: true, follow: true },
+  alternates: {
+    canonical: '/',
+    types: { 'application/rss+xml': '/articles/feed.xml' },
+  },
   openGraph: {
-    title: 'Joonas Lindroos',
-    description: 'Developer, student, enthusiast',
+    title: NAME,
+    description: TAGLINE,
+    siteName: NAME,
+    locale: 'en_US',
     type: 'website',
-    url: 'https://joonaslindroos.com',
+    url: '/',
   },
   twitter: {
-    card: 'summary',
-    title: 'Joonas Lindroos',
-    description: 'Developer, student, enthusiast',
+    card: 'summary_large_image',
+    title: NAME,
+    description: TAGLINE,
   },
 }
 
@@ -31,7 +43,6 @@ export default function RootLayout({ children }) {
   return (
     <html className="dark overscroll-none" lang="en">
       <head>
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="icon" href="/images/favicon.ico" />
         <link rel="preload" href="/fonts/New_Amsterdam/NewAmsterdam-Regular.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
       </head>

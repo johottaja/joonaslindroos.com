@@ -3,6 +3,7 @@
  *   1. Write content/writing/<slug>.mdx (Markdown + JSX + raw HTML).
  *   2. Put its media in public/writing/<slug>/.
  *   3. Add an entry below. Newest first is not required; the index sorts by date.
+ *      `ogImage` (optional) is the 1200x630 JPEG used for link previews; `cover` is used if absent.
  */
 export const articles = [
   {
@@ -13,6 +14,7 @@ export const articles = [
     date: '2026-07-29',
     tags: ['opencv', 'machine-learning', 'camera-calibration', 'computer-vision', 'python'],
     cover: '/writing/stereo-trajectory-reconstruction/ballistic-simulation.poster.webp',
+    ogImage: '/writing/stereo-trajectory-reconstruction/og.jpg',
   },
 ]
 

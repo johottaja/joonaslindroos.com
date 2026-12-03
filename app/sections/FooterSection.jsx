@@ -169,7 +169,7 @@ export default function FooterSection() {
   return (
     <>
       <ContactForm isOpen={isContactModalOpen} onClose={() => setIsContactModalOpen(false)} />
-      <section ref={sectionRef} className="w-full h-[300vh] relative">
+      <section ref={sectionRef} id="contact" className="w-full h-[300vh] relative">
         <div className="w-full h-screen sticky top-0 overflow-hidden">
           <Image
             src="/images/sysiphus_footer/sky.png"
