@@ -10,6 +10,16 @@ gsap.registerPlugin(ScrollTrigger)
 
 const projects = [
     {
+        id: 7,
+        title: 'Stereo Trajectory Reconstruction',
+        image: '/images/stereotracker.webp',
+        href: '/writing/stereo-trajectory-reconstruction/',
+        external: false,
+        description: 'Framerate invariant stereo ball tracking and 3D ballistic flight path reconstruction. Read the technical breakdown.',
+        date: '2026-07-29',
+        cornerText: 'Click to read'
+    },
+    {
         id: 1,
         title: 'Python Neural Networks',
         image: '/images/neuralnetworks.webp',
