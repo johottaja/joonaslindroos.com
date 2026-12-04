@@ -18,7 +18,7 @@ export default function SiteNav() {
         aria-label="Primary"
         className="pointer-events-auto flex w-full max-w-3xl items-center gap-0.5 rounded-full border border-white/15 bg-neutral-950/30 py-1.5 pl-4 pr-1.5 font-sans text-white shadow-[0_8px_32px_rgba(0,0,0,0.3),inset_0_1px_0_rgba(255,255,255,0.18)] backdrop-blur-xl backdrop-saturate-[1.8]"
       >
-        <Link href="/" className="mr-auto font-newamsterdam text-xl tracking-wider text-shadow-sm" aria-label="Joonas Lindroos, home">
+        <Link href="/" className="mr-auto -ml-2 inline-flex h-8 min-w-10 items-center px-2 font-newamsterdam text-xl tracking-wider text-shadow-sm" aria-label="Joonas Lindroos, home">
           <span className="sm:hidden">JL</span>
           <span className="hidden sm:inline">Joonas Lindroos</span>
         </Link>
