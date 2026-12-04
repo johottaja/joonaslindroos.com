@@ -43,7 +43,8 @@ export default function ModelViewer() {
   }
 
   useEffect(() => {
-    if (!containerRef.current) return
+    const container = containerRef.current
+    if (!container) return
 
     // Scene setup
     const scene = new THREE.Scene()
@@ -169,8 +170,10 @@ export default function ModelViewer() {
       if (animationFrameRef.current) {
         cancelAnimationFrame(animationFrameRef.current)
       }
-      if (rendererRef.current && containerRef.current) {
-        containerRef.current.removeChild(rendererRef.current.domElement)
+      // Use the captured container: React may have already detached the ref
+      // by cleanup time, which would leave a dead canvas behind.
+      if (renderer.domElement.parentNode === container) {
+        container.removeChild(renderer.domElement)
       }
       renderer.dispose()
       setSceneReady(false)
