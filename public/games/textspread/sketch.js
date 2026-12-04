@@ -11,7 +11,9 @@ let lastTime = 0;
 
 let mouseDown = false;
 
-window.onload = function() {
+// Next.js injects this script after hydration, usually after the page's load
+// event has already fired, so a plain window.onload would never run.
+function start() {
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
     opentype.load("/fonts/Avenir.otf", function(err, f) {
@@ -24,6 +26,12 @@ window.onload = function() {
             updateLoop();
         }
     });
+}
+
+if (document.readyState === "complete") {
+    start();
+} else {
+    window.addEventListener("load", start, { once: true });
 }
 
 function initializeAnimation() {
