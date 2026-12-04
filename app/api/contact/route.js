@@ -104,7 +104,11 @@ async function verifyRecaptcha(token, ip) {
 
 async function sendFeedbackEmail(body, ip) {
   const transporter = nodemailer.createTransport({
-    service: 'Gmail',
+    // Port 587 + STARTTLS: the host blocks outbound 465 (what service: 'Gmail' uses).
+    host: 'smtp.gmail.com',
+    port: 587,
+    secure: false,
+    requireTLS: true,
     auth: {
       user: process.env.FEEDBACK_EMAIL_ADDRESS,
       pass: process.env.FEEDBACK_EMAIL_PASSWORD,
