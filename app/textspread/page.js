@@ -14,6 +14,10 @@ export default function TextSpread() {
       <Script src="/games/textspread/sketch.js" strategy="afterInteractive" />
 
       <p id="gotoOptions" className="unselectable">Press this or scroll down for options.</p>
+      <p id="interactionHint" className="unselectable">
+        <span className="hint-icon" />
+        Press and hold on the text to scatter the dots. Release to let them return.
+      </p>
       <div className="fluid-container mContainer">
         <div className="row mRow">
           <div className="col-12">
@@ -69,8 +73,8 @@ export default function TextSpread() {
                 </div>
               </div>
               <div className="row justify-content-center">
-                <p style={{ color: '#828282' }} className="text-center mb-0 mt-4">Click and hold on the animation to
-                  see magic.</p>
+                <p style={{ color: '#828282' }} className="text-center mb-0 mt-4">Tip: press and hold on the animation
+                  to scatter the dots away from your pointer.</p>
                 <button id="startbutton" className="start-btn btn btn-primary">Play Animation</button>
               </div>
             </form>
